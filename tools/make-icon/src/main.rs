@@ -25,7 +25,7 @@ fn main() {
             std::fs::create_dir_all(p).unwrap();
             std::fs::write(p.join(format!("icon-{size}.png")), &png).unwrap();
         }
-        let img = ico::IconImage::read_png(&png[..]).unwrap();
+        let img = ico::IconImage::read_png(std::io::Cursor::new(&png[..])).unwrap();
         dir.add_entry(ico::IconDirEntry::encode(&img).unwrap());
     }
     let f = std::fs::File::create(root.join("assets/orrery.ico")).unwrap();
